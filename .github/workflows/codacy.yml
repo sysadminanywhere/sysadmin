@@ -35,7 +35,7 @@ jobs:
     steps:
       # Checkout the repository to the GitHub Actions runner
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       # Execute Codacy Analysis CLI and generate a SARIF output with the security issues identified during the analysis
       - name: Run Codacy Analysis CLI
@@ -53,8 +53,20 @@ jobs:
           # This will handover control about PR rejection to the GitHub side
           max-allowed-issues: 2147483647
 
-      # Upload the SARIF file generated in the previous step
+      - name: Check Codacy SARIF report
+        id: sarif
+        shell: bash
+        run: |
+          run_count=$(jq -er '.runs | if type == "array" then length else error("Expected a SARIF runs array") end' results.sarif)
+          if [[ "$run_count" == 0 ]]; then
+            echo '::warning::Codacy produced no SARIF runs. Skipping upload to GitHub code scanning.'
+            echo 'has_runs=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'has_runs=true' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload SARIF results file
-        uses: github/codeql-action/upload-sarif@v2
+        if: steps.sarif.outputs.has_runs == 'true'
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: results.sarif
