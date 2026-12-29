@@ -2,16 +2,16 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>10.0</LangVersion>
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>applicationIcon.ico</ApplicationIcon>
     <Title>Sysadmin</Title>
-	<AssemblyVersion>10.5.1</AssemblyVersion>
-	<Version>10.5.1</Version>
-	<FileVersion>10.5.1</FileVersion>
+	<AssemblyVersion>10.6.0</AssemblyVersion>
+	<Version>10.6.0</Version>
+	<FileVersion>10.6.0</FileVersion>
 	<Copyright>Copyright 2015-2026 Sysadmin Anywhere - All Rights Reserved</Copyright>
 	<Company>Sysadmin Anywhere</Company>
 	<Authors>Sysadmin Anywhere</Authors>
